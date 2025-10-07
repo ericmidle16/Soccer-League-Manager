@@ -1,0 +1,169 @@
+﻿<Window x:Class="WpfPresentation.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfPresentation"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        Title="MainWindow" Height="650" Width="1200" Loaded="Window_Loaded" Background="SteelBlue" >
+
+
+    <Grid>
+        <!-- Outer page grid -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="25"/>
+            <RowDefinition Height="70"/>
+            <RowDefinition Height="10"/>
+            <RowDefinition />
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="35"/>
+        </Grid.RowDefinitions>
+        <Menu Padding="20 0 0 0">
+            <MenuItem Header="File" x:Name="mnuFile">
+                <MenuItem Header="Exit" x:Name="mnuExit" Click="mnuExit_Click"></MenuItem>
+            </MenuItem>
+            <MenuItem Header="Edit" x:Name="mnuEdit">
+                <MenuItem Header="Preferences" x:Name="mnuPreferences"></MenuItem>
+            </MenuItem>
+            <MenuItem Header="Help" x:Name="mnuHelp">
+                <MenuItem Header="About" x:Name="mnuAbout"></MenuItem>
+            </MenuItem>
+        </Menu>
+
+        <!-- inner grid for login controls-->
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="120"/>
+                <ColumnDefinition />
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="120"/>
+            </Grid.ColumnDefinitions>
+            <Label x:Name="lblGreeting" Grid.Column="1" Padding="20 0 0 0"
+                   Grid.RowSpan="2" Content="You are not logged in." Margin="5"
+                   VerticalAlignment="Center" FontSize="14" />
+            <TextBox x:Name="txtEmail" Grid.Row="0" Grid.Column="2"
+                     Margin="5 5 5 0" HorizontalContentAlignment="Center"
+                     VerticalContentAlignment="Center" FontSize="14"/>
+            <PasswordBox x:Name="pwdPassword" Grid.Row="0" Grid.Column="3"
+                     Margin="5 5 5 0" HorizontalContentAlignment="Center"
+                     VerticalContentAlignment="Center" FontSize="14"/>
+            <Button x:Name="btnLoginLogout" Grid.RowSpan="2" Grid.Column="4"
+                    Height="40" Margin="5 0 20 0" Content="Log In" 
+                    FontSize="14" FontWeight="Bold" Click="btnLoginLogout_Click"/>
+            <Label x:Name="lblEmail" Grid.Row="1" Grid.Column="2"
+                   Content="Email" HorizontalContentAlignment="Center"
+                   VerticalAlignment="Top" FontSize="14"/>
+            <Label x:Name="lblPassword" Grid.Row="1" Grid.Column="3"
+                   Content="Password" HorizontalContentAlignment="Center"
+                   VerticalAlignment="Top" FontSize="14"/>
+        </Grid>
+        <!-- end of inner grid for login controls-->
+        <StackPanel x:Name="tabContainer" Grid.Row="3">
+            <TabControl x:Name="tabSetMain" Grid.Row="3">
+                <TabItem x:Name="tabPlayers" Header="Players" Width="100" Height="30">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="91*"/>
+                            <ColumnDefinition Width="307*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="25"/>
+                            <RowDefinition />
+                            <RowDefinition Height="25"/>
+                        </Grid.RowDefinitions>
+                        <DataGrid Grid.Row="1" x:Name="grdPlayer" BorderBrush="LightGray" BorderThickness="5" SelectionMode="Single" IsReadOnly="True" Loaded="grdPlayer_Loaded" MouseDoubleClick="grdPlayer_MouseDoubleClick" Grid.ColumnSpan="2">
+                            <DataGrid.ContextMenu>
+                                <ContextMenu x:Name="cmPlayer">
+                                    <MenuItem x:Name="mnuDeletePlayer" Header="Delete Player" Click="mnuDeletePlayer_Click" />
+                                </ContextMenu>
+                            </DataGrid.ContextMenu>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+                <TabItem x:Name="tabManagers" Header="Managers" Width="100" Height="30">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="25"/>
+                            <RowDefinition />
+                            <RowDefinition Height="25"/>
+                        </Grid.RowDefinitions>
+                        <DataGrid Grid.Row="1" x:Name="grdManager" BorderBrush="LightGray" BorderThickness="5" SelectionMode="Single" IsReadOnly="True" Loaded="grdManager_Loaded">
+                            <DataGrid.ContextMenu>
+                                <ContextMenu x:Name="cmManager">
+                                    <MenuItem x:Name="mnuDeleteManager" Header="Delete Manager" Click="mnuDeleteManager_Click"  />
+                                </ContextMenu>
+                            </DataGrid.ContextMenu>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+                <TabItem x:Name="tabTeams" Header="Teams" Width="100" Height="30">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="25"/>
+                            <RowDefinition />
+                            <RowDefinition Height="25"/>
+                        </Grid.RowDefinitions>
+                        <DataGrid Grid.Row="1" x:Name="grdTeam" BorderBrush="LightGray" BorderThickness="5" SelectionMode="Single" IsReadOnly="True" Loaded="grdTeam_Loaded" MouseDoubleClick="grdTeam_MouseDoubleClick">
+                            <DataGrid.ContextMenu>
+                                <ContextMenu x:Name="cmTeam">
+                                    <MenuItem x:Name="mnuDeleteTeam" Header="Delete Team" Click="mnuDeleteTeam_Click"  />
+                                </ContextMenu>
+                            </DataGrid.ContextMenu>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+                <TabItem x:Name="tabMatches" Header="Matches" Width="100" Height="30">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="25"/>
+                            <RowDefinition />
+                            <RowDefinition Height="25"/>
+                        </Grid.RowDefinitions>
+                        <DataGrid Grid.Row="1" x:Name="grdMatch" BorderBrush="LightGray" BorderThickness="5" SelectionMode="Single" IsReadOnly="True" Loaded="grdMatch_Loaded"  />
+                    </Grid>
+                </TabItem>
+                <TabItem x:Name="tabContracts" Header="Contracts" Width="100" Height="30">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="25"/>
+                            <RowDefinition />
+                            <RowDefinition Height="25"/>
+                        </Grid.RowDefinitions>
+                        <DataGrid Grid.Row="1" x:Name="grdContract" BorderBrush="LightGray" BorderThickness="5" SelectionMode="Single" IsReadOnly="True" Loaded="grdContract_Loaded">
+                            <DataGrid.ContextMenu>
+                                <ContextMenu x:Name="cmContract">
+                                    <MenuItem x:Name="mnuContractTeam" Header="Delete Contract" Click="mnuContractTeam_Click" />
+                                </ContextMenu>
+                            </DataGrid.ContextMenu>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+                <TabItem x:Name="tabAdmin" Header="Admin" BorderBrush="LightGray" BorderThickness="5" Width="100" Height="30" >
+                    <Grid>
+                        <Button x:Name="btnAddTeam"
+                            Height="40" Margin="10,10,1040,266" Content="Add Team" 
+                            FontSize="14" FontWeight="Bold" Click="btnAddTeam_Click"/>
+                        <Button x:Name="btnAddTournament"
+                            Height="40" Margin="10,88,1040,188" Content="Add Tournament" 
+                            FontSize="14" FontWeight="Bold" Click="btnAddTournament_Click" />
+                    </Grid>
+                </TabItem>
+            </TabControl>
+        </StackPanel>
+
+
+        <!-- space for controls here -->
+
+        <StatusBar Grid.Row="5" Background="LightGray">
+            <StatusBarItem x:Name="statMessage" 
+                Content="Welcome. Please log in to continue."
+                Padding="20, 0,0,0" />
+        </StatusBar>
+    </Grid>
+</Window>

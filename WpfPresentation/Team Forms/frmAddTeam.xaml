@@ -1,0 +1,43 @@
+﻿<Window x:Class="WpfPresentation.frmAddTeam"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfPresentation"
+        mc:Ignorable="d"
+        Title="frmAddTeam" Height="300" Width="450" Loaded="Window_Loaded">
+    <Grid Background="SteelBlue">
+        <Grid.RowDefinitions>
+            <RowDefinition></RowDefinition>
+            <RowDefinition></RowDefinition>
+            <RowDefinition></RowDefinition>
+            <RowDefinition></RowDefinition>
+            <RowDefinition></RowDefinition>
+            <RowDefinition></RowDefinition>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition></ColumnDefinition>
+            <ColumnDefinition Width="300"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock x:Name="tbkMessage" TextWrapping="Wrap"
+    TextAlignment="Center" Margin="25 10"
+    Grid.Row="0" Grid.ColumnSpan="2" FontSize="13"
+    FontWeight="Bold" RenderTransformOrigin="0.5,0.5">New Team Creation</TextBlock>
+
+        <Label Grid.Row="1" Grid.Column="0" Margin="10" HorizontalAlignment="Right" 
+VerticalAlignment="Center">Name:</Label>
+        <Label Grid.Row="2" Grid.Column="0" Margin="10" HorizontalAlignment="Right" 
+VerticalAlignment="Center">City:</Label>
+        <Label Grid.Row="3" Grid.Column="0" Margin="10" HorizontalAlignment="Right" 
+VerticalAlignment="Center">State:</Label>
+        <Label Grid.Row="4" Grid.Column="0" Margin="10" HorizontalAlignment="Right" 
+VerticalAlignment="Center">Country:</Label>
+        <TextBox x:Name="txtAddTeamName" Grid.Row="1" Grid.Column="1" Margin="10 5" />
+        <TextBox x:Name="txtAddTeamCity" Grid.Row="2" Grid.Column="1" Margin="10 5" />
+        <TextBox x:Name="txtAddTeamState" Grid.Row="3" Grid.Column="1" Margin="10 5" />
+        <TextBox x:Name="txtAddTeamCountry" Grid.Row="4" Grid.Column="1" Margin="10 5" />
+        <Button x:Name="btnAddTeamSubmit" Grid.Row="5" Grid.ColumnSpan="2" 
+                Margin="150 10" Content="Submit" Click="btnAddTeamSubmit_Click" />
+    </Grid>
+</Window>

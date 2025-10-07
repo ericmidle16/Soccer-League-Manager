@@ -1,0 +1,99 @@
+﻿@model IEnumerable<DataDomain.MatchVM>
+
+@{
+    ViewData["Title"] = "CoachMatchIndex";
+}
+
+<h1>@ViewBag.TeamName Matches - Spring 2025</h1>
+
+<p>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Date)
+            </th>
+            <th>
+                Location
+            </th>
+            <th>
+                Match
+            </th>
+            <th>
+                Home Team
+            </th>
+            <th>
+                Away Team
+            </th>
+            <th hidden>
+                @Html.DisplayNameFor(model => model.MatchID)
+            </th>
+            <th hidden>
+                @Html.DisplayNameFor(model => model.LocationID)
+            </th>
+            <th hidden>
+                @Html.DisplayNameFor(model => model.TournamentID)
+            </th>
+            <th hidden>
+                @Html.DisplayNameFor(model => model.TeamOne)
+            </th>
+            <th hidden>
+                @Html.DisplayNameFor(model => model.TeamTwo)
+            </th>
+            <th>
+                Home Score
+            </th>
+            <th>
+                Away Score
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Date)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.LocationName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TournamentName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TeamOneName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TeamTwoName)
+                </td>
+                <td hidden>
+                    @Html.DisplayFor(modelItem => item.MatchID)
+                </td>
+                <td hidden>
+                    @Html.DisplayFor(modelItem => item.LocationID)
+                </td>
+                <td hidden>
+                    @Html.DisplayFor(modelItem => item.TournamentID)
+                </td>
+                <td hidden>
+                    @Html.DisplayFor(modelItem => item.TeamOne)
+                </td>
+                <td hidden>
+                    @Html.DisplayFor(modelItem => item.TeamTwo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ScoreOne)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ScoreTwo)
+                </td>
+                <td>
+                </td>
+            </tr>
+
+        }
+    </tbody>
+</table>

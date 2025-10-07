@@ -1,0 +1,82 @@
+﻿@model DataDomain.Player
+
+@{
+    ViewData["Title"] = "Create";
+    IEnumerable<string> positions = ViewBag.Positions;
+    IEnumerable<string> positionTypes = ViewBag.PositionTypes;
+}
+
+<h1>Create</h1>
+
+<h4>Player</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-controller="Player" asp-action="Create" method="post">
+            <input type="hidden" name="TeamName" value="@ViewBag.TeamName" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            @* <div class="form-group" hidden> *@
+            @*     <label asp-for="PlayerID" class="control-label"></label> *@
+            @*     <input asp-for="PlayerID" class="form-control" /> *@
+            @*     <span asp-validation-for="PlayerID" class="text-danger"></span> *@
+            @* </div> *@
+            <div class="form-group" hidden>
+                <label asp-for="TeamID" class="control-label"></label>
+                <input asp-for="TeamID" class="form-control" />
+                <span asp-validation-for="TeamID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PositionID" class="control-label">Position</label>
+                @Html.DropDownListFor(m => m.PositionID,
+                         new SelectList(positions),
+                         "Select Position",
+                         new { @class = "form-control" })
+                <span asp-validation-for="PositionID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PositionTypeID" class="control-label">Type</label>
+                @Html.DropDownListFor(m => m.PositionTypeID,
+                         new SelectList(positionTypes),
+                         "Select Position Type",
+                         new { @class = "form-control" })
+                <span asp-validation-for="PositionTypeID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="GivenName" class="control-label">First Name</label>
+                <input asp-for="GivenName" class="form-control" />
+                <span asp-validation-for="GivenName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FamilyName" class="control-label">Last Name</label>
+                <input asp-for="FamilyName" class="form-control" />
+                <span asp-validation-for="FamilyName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Age" class="control-label"></label>
+                <input asp-for="Age" class="form-control" />
+                <span asp-validation-for="Age" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="JerseyNumber" class="control-label">Jersey Number</label>
+                <input asp-for="JerseyNumber" class="form-control" />
+                <span asp-validation-for="JerseyNumber" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="Active" /> @Html.DisplayNameFor(model => model.Active)
+                </label>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    @Html.ActionLink("Back to Players", "PlayersOnTeam", "Player", new { teamId = ViewBag.TeamID, teamName = ViewBag.TeamName }, new { @class = "btn btn-dark text-white" })
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

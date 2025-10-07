@@ -1,0 +1,59 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34728.123
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WpfPresentation", "WpfPresentation\WpfPresentation.csproj", "{41655695-E92F-487B-B16D-F3A680213EEE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LogicLayer", "LogicLayer\LogicLayer.csproj", "{5A2048BB-A455-4479-86F6-39732BE45F69}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataDomain", "DataDomain\DataDomain.csproj", "{10EC781D-A2A7-4A78-BF12-67FE04356092}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataAccessLayer", "DataAccessLayer\DataAccessLayer.csproj", "{AEF8C68C-71BC-4A4E-8AD7-C577BC3D0EC6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataAccessInterfaces", "DataAccessInterfaces\DataAccessInterfaces.csproj", "{883EF586-B9A1-4B29-921B-AFD6B60B659B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SoccerMVC", "SoccerMVC\SoccerMVC.csproj", "{BFA288CA-CD51-4FB8-B1FD-EADA4B082144}"
+	ProjectSection(ProjectDependencies) = postProject
+		{10EC781D-A2A7-4A78-BF12-67FE04356092} = {10EC781D-A2A7-4A78-BF12-67FE04356092}
+		{5A2048BB-A455-4479-86F6-39732BE45F69} = {5A2048BB-A455-4479-86F6-39732BE45F69}
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{41655695-E92F-487B-B16D-F3A680213EEE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{41655695-E92F-487B-B16D-F3A680213EEE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{41655695-E92F-487B-B16D-F3A680213EEE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{41655695-E92F-487B-B16D-F3A680213EEE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5A2048BB-A455-4479-86F6-39732BE45F69}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5A2048BB-A455-4479-86F6-39732BE45F69}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5A2048BB-A455-4479-86F6-39732BE45F69}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5A2048BB-A455-4479-86F6-39732BE45F69}.Release|Any CPU.Build.0 = Release|Any CPU
+		{10EC781D-A2A7-4A78-BF12-67FE04356092}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{10EC781D-A2A7-4A78-BF12-67FE04356092}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{10EC781D-A2A7-4A78-BF12-67FE04356092}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{10EC781D-A2A7-4A78-BF12-67FE04356092}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AEF8C68C-71BC-4A4E-8AD7-C577BC3D0EC6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AEF8C68C-71BC-4A4E-8AD7-C577BC3D0EC6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AEF8C68C-71BC-4A4E-8AD7-C577BC3D0EC6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AEF8C68C-71BC-4A4E-8AD7-C577BC3D0EC6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{883EF586-B9A1-4B29-921B-AFD6B60B659B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{883EF586-B9A1-4B29-921B-AFD6B60B659B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{883EF586-B9A1-4B29-921B-AFD6B60B659B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{883EF586-B9A1-4B29-921B-AFD6B60B659B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BFA288CA-CD51-4FB8-B1FD-EADA4B082144}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BFA288CA-CD51-4FB8-B1FD-EADA4B082144}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BFA288CA-CD51-4FB8-B1FD-EADA4B082144}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BFA288CA-CD51-4FB8-B1FD-EADA4B082144}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4BA5756C-C60F-4405-8345-D30E9DF038BB}
+	EndGlobalSection
+EndGlobal
